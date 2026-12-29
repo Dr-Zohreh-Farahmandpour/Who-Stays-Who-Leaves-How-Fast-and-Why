@@ -1,6 +1,6 @@
 """
 Section 10 (Analysis Approaches), Step 9 -- Interpretable ML & Forecasting (RQ6)
-TAPR Teacher Turnover Panel, 2014-15 through 2024-25
+TAPR Teacher Turnover Panel, school years 2013-14 through 2023-24 (YEAR 2014-2024)
 
 Approach:
   Two supervised targets, both predicted from features known as of year t
@@ -101,11 +101,13 @@ panel = pd.read_csv("tapr_teacher_turnover_panel_2014_2024_CLEANED.csv", low_mem
 clean = panel.loc[~panel["is_closure_final_year"]].copy()
 
 askted = pd.read_csv("askted_region_lookup.csv")[["DISTRICT", "District Type"]].drop_duplicates(subset="DISTRICT")
+askted["DISTRICT"] = askted["DISTRICT"].astype(int)
 saipe = pd.read_csv("saipe_2022_texas_districts.csv")
 saipe["poverty_rate"] = 100 * saipe["school_age_in_poverty"] / saipe["school_age_population_5_17"]
 saipe = saipe[["DISTRICT", "poverty_rate"]]
 locale = pd.read_csv("nces_locale_lookup_2022.csv")[["DISTRICT", "NCES_LOCALE_BUCKET"]].drop_duplicates(subset="DISTRICT")
 exposure = pd.read_csv("exposure_features.csv")[["DISTRICT", "E_d_primary_z"]]
+exposure["DISTRICT"] = exposure["DISTRICT"].astype(int)  # stored as zero-padded text in the CSV
 
 clean["log_teacher_fte"] = np.log(clean["DPSTTOFC"].clip(lower=1))
 
@@ -132,6 +134,7 @@ FEATURES = ["cur_turnover", "beginning_teacher_share", "DPSTKIDR", "DPSTEXPA", "
             "locale_Suburban", "locale_Town", "locale_Rural", "E_d_primary_z"]
 
 model_df = frame.dropna(subset=FEATURES + ["tgt_turnover"]).copy()
+model_df[FEATURES] = model_df[FEATURES].astype(float)  # newer scikit-learn rejects integer columns in partial dependence
 print(f"Modeling frame: {model_df.shape[0]} district-year-transitions (of {frame.shape[0]} candidate rows before dropna), "
       f"{model_df['DISTRICT'].nunique()} districts")
 
