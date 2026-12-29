@@ -10,6 +10,7 @@ Replication materials for a district-level study of teacher turnover in Texas. T
 | `data/` | Input datasets (see below). |
 | `outputs/` | Tables and figures that the notebook writes. |
 | `scripts/methodology_verification_checks.py` | EDA follow-ups, missing-data and outlier checks, and the validity and sensitivity analyses. |
+| `scripts/build_exits_vs_moves_FTE_weighted.py` | Rebuilds the statewide exit-versus-move file from the panel. |
 | `scripts/build_ml_forecasting_step9.py` | The original stand-alone RQ6 forecasting script. |
 | `requirements.txt` | The Python packages the code needs. |
 
@@ -22,7 +23,8 @@ Replication materials for a district-level study of teacher turnover in Texas. T
 | `nces_locale_lookup_2022.csv` | NCES locale codes from the TAPR 2022 report | RQ1, RQ3, RQ6 |
 | `askted_region_lookup.csv` | TEA AskTED district type and ESC region | RQ1, RQ3, RQ6 |
 | `exposure_features.csv` | Pandemic exposure: Fall 2019 to Fall 2020 enrollment loss and remote-instruction share, standardized | RQ5, RQ6 |
-| `exits_vs_moves_bound.csv` | District turnover with the statewide exit rate, used for the statewide split of turnover into exits from the profession and moves between districts | RQ3 |
+| `exits_vs_moves_bound.csv` | District turnover with TEA's statewide teacher exit rate (from TEA's attrition report) | input to the file below |
+| `exits_vs_moves_FTE_weighted.csv` | Statewide teacher-FTE-weighted turnover, exit rate and non-exit share by year, built by `scripts/build_exits_vs_moves_FTE_weighted.py` | RQ3 |
 
 `YEAR = Y` refers to the school year that ends in spring Y. No 2024–25 outcome is available. Every analysis excludes the final year of each district that closed (`is_closure_final_year`).
 
